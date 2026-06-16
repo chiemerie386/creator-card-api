@@ -247,7 +247,9 @@ function Server(serverConfig = {}) {
           ? error.message
           : 'Some error occured.';
         responseComponents.body.errors = error.details || undefined;
-        responseComponents.body.data = error.context;
+        if (error.context) {
+          Object.assign(responseComponents.body, error.context);
+        }
 
         expressResponse.status(responseComponents.statusCode).json(responseComponents.body); // Todo: Add a callback config that can be used to handle this in a custom way.
       } finally {

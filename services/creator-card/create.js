@@ -54,13 +54,13 @@ async function createCreatorCard(serviceData) {
   const accessType = data.access_type || 'public';
 
   if (accessType === 'private' && !data.access_code) {
-    throwAppError(CreatorCardMessages.ACCESS_CODE_REQUIRED, ERROR_CODE.VALIDATIONERR, {
+    throwAppError('access_code is required for private cards', ERROR_CODE.VALIDATIONERR, {
       context: { code: CreatorCardMessages.ACCESS_CODE_REQUIRED },
     });
   }
 
   if (accessType === 'public' && data.access_code) {
-    throwAppError(CreatorCardMessages.ACCESS_CODE_ON_PUBLIC_CARD, ERROR_CODE.VALIDATIONERR, {
+    throwAppError('access_code must not be provided for public cards', ERROR_CODE.VALIDATIONERR, {
       context: { code: CreatorCardMessages.ACCESS_CODE_ON_PUBLIC_CARD },
     });
   }
@@ -103,7 +103,7 @@ async function createCreatorCard(serviceData) {
   if (slug) {
     const existing = await creatorCardRepository.findOne({ query: { slug, deleted: null } });
     if (existing) {
-      throwAppError(CreatorCardMessages.SLUG_ALREADY_EXISTS, ERROR_CODE.VALIDATIONERR, {
+      throwAppError('Slug is already taken', ERROR_CODE.VALIDATIONERR, {
         context: { code: CreatorCardMessages.SLUG_ALREADY_EXISTS },
       });
     }
