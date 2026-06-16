@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: creator-card-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: node app.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: APP_BASE_URL
+        sync: false
+      - key: APP_NAME
+        value: creator-card-api
+      - key: MONGODB_URI
+        sync: false
+      - key: NODE_ENV
+        value: production
