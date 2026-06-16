@@ -22,8 +22,8 @@ async function deleteCreatorCard({ slug, creator_reference: creatorReference }) 
   });
 
   if (!card) {
-    throwAppError('Creator card not found', ERROR_CODE.NOTFOUND, {
-      context: { code: CreatorCardMessages.CARD_NOT_FOUND },
+    throwAppError(CreatorCardMessages.CARD_NOT_FOUND, ERROR_CODE.NOTFOUND, {
+      context: { code: CreatorCardMessages.CARD_NOT_FOUND_CODE },
     });
   }
 

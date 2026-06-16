@@ -14,27 +14,27 @@ async function retrieveCreatorCard({ slug, accessCode }) {
   const card = await creatorCardRepository.findOne({ query: { slug } });
 
   if (!card || card.deleted !== null) {
-    throwAppError('Creator card not found', ERROR_CODE.NOTFOUND, {
-      context: { code: CreatorCardMessages.CARD_NOT_FOUND },
+    throwAppError(CreatorCardMessages.CARD_NOT_FOUND, ERROR_CODE.NOTFOUND, {
+      context: { code: CreatorCardMessages.CARD_NOT_FOUND_CODE },
     });
   }
 
   if (card.status === 'draft') {
-    throwAppError('Card is in draft', ERROR_CODE.NOTFOUND, {
-      context: { code: CreatorCardMessages.CARD_IS_DRAFT },
+    throwAppError(CreatorCardMessages.CARD_IS_DRAFT, ERROR_CODE.NOTFOUND, {
+      context: { code: CreatorCardMessages.CARD_IS_DRAFT_CODE },
     });
   }
 
   if (card.access_type === 'private') {
     if (!accessCode) {
-      throwAppError('Missing access_code for private card', ERROR_CODE.INVLDREQ, {
-        context: { code: CreatorCardMessages.MISSING_ACCESS_CODE },
+      throwAppError(CreatorCardMessages.MISSING_ACCESS_CODE, ERROR_CODE.INVLDREQ, {
+        context: { code: CreatorCardMessages.MISSING_ACCESS_CODE_CODE },
       });
     }
 
     if (accessCode !== card.access_code) {
-      throwAppError('Invalid access code', ERROR_CODE.INVLDREQ, {
-        context: { code: CreatorCardMessages.INVALID_ACCESS_CODE },
+      throwAppError(CreatorCardMessages.INVALID_ACCESS_CODE, ERROR_CODE.INVLDREQ, {
+        context: { code: CreatorCardMessages.INVALID_ACCESS_CODE_CODE },
       });
     }
   }
